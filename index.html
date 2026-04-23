@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удаление аккаунта — TestSwap</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #6B4EFF 0%, #9B7BFF 100%);
+            color: white;
+            padding: 48px 24px 40px;
+            text-align: center;
+        }
+        header .app-icon {
+            width: 80px; height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        header h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+        header p { font-size: 15px; opacity: 0.85; }
+        .container { max-width: 700px; margin: 0 auto; padding: 40px 24px; }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .card h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2 .icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .icon-red { background: #fff0f0; }
+        .icon-blue { background: #f0f4ff; }
+        .steps { list-style: none; counter-reset: steps; }
+        .steps li {
+            counter-increment: steps;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f2f2f5;
+        }
+        .steps li:last-child { border-bottom: none; }
+        .steps li::before {
+            content: counter(steps);
+            min-width: 28px; height: 28px;
+            background: linear-gradient(135deg, #6B4EFF, #9B7BFF);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .steps li span { font-size: 15px; color: #3a3a3c; padding-top: 3px; }
+        .steps li strong { color: #1d1d1f; }
+        .data-list { list-style: none; }
+        .data-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #3a3a3c;
+            border-bottom: 1px solid #f2f2f5;
+        }
+        .data-list li:last-child { border-bottom: none; }
+        .data-list li .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+        .dot-red { background: #ff3b30; }
+        .warning-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffb300;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 14px;
+            color: #5a4000;
+            margin-top: 16px;
+        }
+        .contact {
+            text-align: center;
+            font-size: 14px;
+            color: #6e6e73;
+            margin-top: 8px;
+        }
+        .contact a {
+            color: #6B4EFF;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .contact a:hover { text-decoration: underline; }
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            font-size: 13px;
+            color: #aeaeb2;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="app-icon">🔄</div>
+    <h1>Удаление аккаунта</h1>
+    <p>TestSwap — платформа взаимного тестирования Android-приложений</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2><span class="icon icon-red">🗑️</span>Как удалить аккаунт в приложении</h2>
+        <ol class="steps">
+            <li><span>Откройте приложение <strong>TestSwap</strong> и войдите в свой аккаунт.</span></li>
+            <li><span>Перейдите на вкладку <strong>«Профиль»</strong> (иконка человека в нижнем меню).</span></li>
+            <li><span>Прокрутите страницу вниз до кнопки <strong>«Удалить аккаунт и все данные»</strong>.</span></li>
+            <li><span>Подтвердите удаление в появившемся диалоговом окне, нажав <strong>«Удалить»</strong>.</span></li>
+        </ol>
+        <div class="warning-box">
+            ⚠️ Удаление аккаунта необратимо. После подтверждения восстановить данные будет невозможно.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2><span class="icon icon-red">📋</span>Какие данные удаляются</h2>
+        <ul class="data-list">
+            <li><span class="dot dot-red"></span>Профиль пользователя (имя, email, фото)</li>
+            <li><span class="dot dot-red"></span>История тестирований и статистика</li>
+            <li><span class="dot dot-red"></span>Все добавленные приложения</li>
+            <li><span class="dot dot-red"></span>Накопленные коины</li>
+            <li><span class="dot dot-red"></span>Аккаунт для входа в приложение</li>
+        </ul>
+        <p style="font-size:13px; color:#6e6e73; margin-top:12px;">
+            Данные удаляются незамедлительно после подтверждения.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2><span class="icon icon-blue">✉️</span>Запрос на удаление через email</h2>
+        <p style="font-size:15px; color:#3a3a3c; margin-bottom:16px;">
+            Если у вас нет доступа к приложению, отправьте письмо на адрес поддержки. Укажите:
+        </p>
+        <ul class="data-list">
+            <li><span class="dot" style="background:#6B4EFF"></span>Email-адрес, привязанный к аккаунту</li>
+            <li><span class="dot" style="background:#6B4EFF"></span>Тема письма: <strong>«Удаление аккаунта TestSwap»</strong></li>
+        </ul>
+        <p style="font-size:13px; color:#6e6e73; margin-top:12px;">Запрос будет обработан в течение 30 дней.</p>
+    </div>
+
+    <div class="contact">
+        По всем вопросам: <a href="mailto:workworkstudio.company@gmail.com">workworkstudio.company@gmail.com</a>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2025 WorkWork Studio · TestSwap · workworkstudio.company@gmail.com
+</footer>
+
+</body>
+</html>
